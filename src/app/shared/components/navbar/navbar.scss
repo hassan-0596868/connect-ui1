@@ -1,0 +1,169 @@
+.top-navbar {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.menu-btn {
+
+  border: none;
+
+  background: transparent;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+  color: #111827;
+}
+
+.logo {
+
+  margin: 0;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  color: #1b75ff;
+}
+
+/* OVERLAY */
+
+.overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0.45);
+
+  backdrop-filter: blur(6px);
+
+  z-index: 998;
+}
+
+/* FULLSCREEN MENU */
+
+.sidebar {
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 100vh;
+
+  background: white;
+
+  z-index: 999;
+
+  padding:
+    40px
+    28px
+    80px;
+
+  transform: translateX(-100%);
+
+  transition:
+    transform 0.35s ease;
+}
+
+/* OPEN STATE */
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* HEADER */
+
+.sidebar-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 80px;
+}
+
+.sidebar-header h3 {
+
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 700;
+}
+
+.close-btn {
+
+  border: none;
+
+  background: transparent;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+  color: #111827;
+}
+
+/* NAVIGATION */
+
+.sidebar-nav {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 34px;
+}
+
+.sidebar-nav a {
+
+  text-decoration: none;
+
+  color: #111827;
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+  transition: 0.25s ease;
+}
+
+.sidebar-nav a:hover {
+
+  color: #16a34a;
+
+  transform: translateX(6px);
+}
+
+/* DESKTOP */
+
+@media (min-width: 1200px) {
+
+  .sidebar {
+
+    width: 420px;
+  }
+
+  .sidebar-nav a {
+
+    font-size: 28px;
+  }
+
+}
