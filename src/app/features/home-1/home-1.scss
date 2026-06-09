@@ -1,22 +1,22 @@
 @use '../../../styles/variables' as *;
 
-* {
-  box-sizing: border-box;
-}
+.app-shell {
 
+  width: 100%;
+
+  min-height: 100vh;
+
+  background: white;
+}
 .dashboard-layout {
 
   width: 100%;
 
-  max-width: 1400px;
+  max-width: 900px;
 
-  min-height: 100vh;
   margin: 0 auto;
 
-
-  background: $white;
-
-  padding: 24px 18px 140px;
+  padding: 24px;
 }
 
 /* SECTIONS */
@@ -77,13 +77,18 @@ section {
 
 /* ACTIONS */
 
-.actions-section {
+.actions-wrapper {
 
-  display: flex;
+  padding: 8px;
 
-  justify-content: space-between;
+  margin: 20px 0;
 }
 
+.actions-section {
+  display: flex;
+  justify-content: space-evenly;
+  width: 100%;
+}
 .action-card {
 
   display: flex;
@@ -92,37 +97,34 @@ section {
 
   align-items: center;
 
-  gap: 10px;
+  gap: 6px;
 }
 
 .icon-circle {
 
-  width: 62px;
-  height: 62px;
+  width: 46px;
+  height: 46px;
 
   border-radius: 50%;
 
-  background: $primary-green;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #16a34a;
 
   color: white;
 
-  font-size: 24px;
+  display: flex;
 
-  box-shadow:
-    0 6px 16px rgba(22, 163, 74, 0.25);
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 20px;
 }
 
 .action-card span {
 
-  font-size: 12px;
+  font-size: 11px;
 
-  color: $text-secondary;
-
-  font-weight: 500;
+  color: #374151;
 }
 
 /* FEATURE CARD */
@@ -409,26 +411,33 @@ section {
 }
 
 /* FOOTER */
-
 .footer-nav {
+
+  position: sticky;
+
+  bottom: 0;
+
+  width: 100%;
+
+  background: white;
 
   display: flex;
 
   justify-content: space-around;
 
-  padding-top: 26px;
+  padding: 14px 0;
 
-  margin-top: 80px;
+  border-top: 1px solid #e5e7eb;
 
-  background: white;
+  margin-top: 40px;
 }
 
 .footer-item {
 
-  width: 58px;
-  height: 58px;
+  width: 46px;
+  height: 46px;
 
-  border-radius: 18px;
+  border-radius: 12px;
 
   display: flex;
 
@@ -436,9 +445,11 @@ section {
 
   justify-content: center;
 
-  font-size: 22px;
+  font-size: 20px;
 
   color: $text-secondary;
+
+  cursor: pointer;
 }
 
 .footer-item.active {
@@ -446,47 +457,6 @@ section {
   background: $primary-green;
 
   color: white;
-}
-
-/* TABLET */
-
-@media (min-width: 768px) {
-
-  .dashboard-layout {
-
-    padding: 50px 50px 180px;
-  }
-
-  section {
-    margin-bottom: 60px;
-  }
-
-  .stats-row {
-
-    gap: 120px;
-
-    justify-content: flex-start;
-  }
-
-  .actions-section {
-
-    justify-content: flex-start;
-
-    gap: 40px;
-  }
-
-  .info-card img {
-    height: 420px;
-  }
-
-  .card-content h3 {
-    font-size: 32px;
-  }
-
-  .partner-card {
-    padding: 24px;
-  }
-
 }
 
 /* DESKTOP */
@@ -554,17 +524,16 @@ section {
   }
 
   /* FEATURE CARD */
+.info-card {
 
-  .info-card {
+  background: $white;
 
-    display: grid;
+  border-radius: 18px;
 
-    grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
 
-    max-width: 1200px;
-
-    overflow: hidden;
-  }
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
 
   .info-card img {
 
@@ -630,4 +599,213 @@ section {
     margin-top: 70px;
   }
 
+}
+/* PARTNER CAROUSEL */
+
+.partner-scroll {
+
+  display: flex;
+
+  gap: 14px;
+
+  overflow-x: auto;
+
+  padding-bottom: 8px;
+}
+
+.partner-news-card {
+
+  min-width: 230px;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  position: relative;
+
+  flex-shrink: 0;
+}
+
+.partner-news-card img {
+
+  width: 100%;
+
+  height: 180px;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.partner-overlay {
+
+  position: absolute;
+
+  bottom: 0;
+
+  left: 0;
+
+  right: 0;
+
+  padding: 12px;
+
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,0.85)
+  );
+
+  color: white;
+}
+
+.partner-overlay p {
+
+  margin: 0 0 6px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.partner-overlay span {
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+/* SAVINGS CARD */
+
+.savings-card {
+
+  background: white;
+
+  border: 1px solid #ececec;
+
+  border-radius: 12px;
+
+  padding: 18px;
+}
+
+.savings-title {
+
+  margin-top: 0;
+
+  font-size: 12px;
+
+  color: #444;
+}
+
+.savings-row {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 18px;
+}
+
+.savings-row h2 {
+
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 700;
+}
+
+.savings-row span {
+
+  font-size: 11px;
+
+  color: #666;
+}
+
+.savings-divider {
+
+  height: 1px;
+
+  background: #e5e7eb;
+
+  margin: 18px 0;
+}
+
+.savings-bottom {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+.savings-bottom h3 {
+
+  margin: 0;
+
+  font-size: 34px;
+}
+
+.savings-bottom span {
+
+  font-size: 11px;
+
+  color: #666;
+}
+
+.ring-logo {
+
+  font-size: 80px;
+
+  color: #0ea5e9;
+
+  line-height: 1;
+}
+
+/* SOCIALS */
+
+.social-section {
+
+  text-align: center;
+
+  padding-bottom: 30px;
+}
+
+.social-icons {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 18px;
+
+  margin-bottom: 12px;
+}
+
+.social-icons span {
+
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+.powered {
+
+  margin: 0;
+
+  font-size: 10px;
+
+  color: #888;
+}
+
+.footer-logo {
+
+  margin: 4px 0 0;
+
+  color: #1b75ff;
+
+  font-weight: 700;
+
+  font-size: 11px;
+
+  letter-spacing: 1px;
 }

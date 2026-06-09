@@ -7,70 +7,35 @@
     ☰
   </button>
 
+  <div class="spacer"></div>
+
   <h2 class="logo">
     CIRCULAYO
   </h2>
 
 </header>
 
-<!-- OVERLAY -->
+<!-- FULLSCREEN MENU -->
 
 <div
-  class="overlay"
-  *ngIf="menuOpen"
-  (click)="closeMenu()"
-></div>
+  class="menu-overlay"
+  [class.open]="menuOpen">
 
-<!-- SIDEBAR -->
-
-<aside
-  class="sidebar"
-  [class.open]="menuOpen"
->
-
-  <div class="sidebar-header">
-
-    <h3>
-      Menu
-    </h3>
+  <div class="menu-header">
+    <h2 class="logo">CIRCULAYO</h2>
 
     <button
       class="close-btn"
-      (click)="closeMenu()"
-    >
+      (click)="closeMenu()">
       ✕
     </button>
-
   </div>
 
-  <nav class="sidebar-nav">
-
-    <a
-      routerLink="/home-1"
-      (click)="closeMenu()"
-    >
-      Home
-    </a>
-
-    <a
-      routerLink="/home-2"
-      (click)="closeMenu()"
-    >
-      Scan
-    </a>
-
-    <a href="#">
-      Report
-    </a>
-
-    <a href="#">
-      Impact
-    </a>
-
-    <a href="#">
-      Learn
-    </a>
-
+  <nav class="menu-nav">
+    <a routerLink="/home-1" (click)="closeMenu()">Home</a>
+    <a routerLink="/home-2" (click)="closeMenu()">Scan</a>
+    <a routerLink="/report" (click)="closeMenu()">Return</a>
+    <a routerLink="/impact" (click)="closeMenu()">Impact</a>
+    <a routerLink="/learn" (click)="closeMenu()">Learn</a>
   </nav>
-
-</aside>
+</div>
